@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquétipo Amaldiçoado</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/imagens/logo 1.png" type="image/png">
+
+  <style>
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+
+    body { 
+      font-family: Arial, Helvetica, sans-serif; 
+      background: #000; color: #ccc; 
+      line-height: 1.6; 
+    }
+
+    a { 
+      text-decoration: none; color: #ccc; 
+    }
+
+    img { 
+      display: block; 
+      max-width: 100%; 
+    }
+
+    h1,h2,h3,h4 { 
+      font-family: Georgia, "Times New Roman", serif; 
+      letter-spacing: 1px; 
+    }
+
+    /* Header e Navbar */
+    header {
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      padding: 20px 40px; 
+      background: #0d0d0d;
+      position: relative; 
+      width: 100%; 
+      top: 0; z-index: 1000;
+    }
+
+    .logo-area { 
+      display: flex; 
+      align-items: center; 
+      gap: 15px; 
+    }
+
+    .logo-area img { 
+      height: 50px; 
+    }
+
+    nav a {
+      margin-left: 20px; 
+      font-weight: bold; 
+      padding-bottom: 5px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { 
+      color: rgb(0,60,26); 
+      border-bottom: 2px solid rgb(0,60,26); 
+    }
+
+    header::after {
+      content: ''; 
+      position: absolute; 
+      left: 0; 
+      bottom: 0;
+      width: 100%; 
+      height: 4px; 
+      background: rgb(0,60,26);
+    }
+
+    /* Introdução */
+    .introduction {
+      height: 100vh; 
+      background: #111 url('imagens/menu.png') center/cover no-repeat;
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      text-align: center; 
+      padding: 0 20px; 
+      position: relative; 
+      margin-top: 90px;
+    }
+
+    .introduction::after {
+      content: ''; 
+      position: absolute; 
+      inset: 0; 
+      background: rgba(0,0,0,0.7);
+    }
+
+    .introduction-content { 
+      position: relative; 
+      z-index: 1; 
+      max-width: 600px; 
+    }
+
+    .introduction h2 { 
+      color: rgb(0,60,26); 
+      font-size: 3rem; 
+      margin-bottom: 20px; 
+    }
+
+    .btn {
+      display: inline-block; 
+      padding: 12px 30px; border: 2px solid rgb(0,60,26);
+      color: rgb(0,60,26); 
+      text-transform: uppercase; 
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover { 
+      background: rgb(0,60,26); 
+      color: #000; 
+    }
+
+    /* Estrutura principal */
+    main section, #Baixar { 
+      padding: 100px 20px; 
+      max-width: 1000px; 
+      margin: auto; 
+    }
+
+    section h2,h3 { 
+      color: rgb(0,60,26); 
+      margin-bottom: 20px; font-size: 2rem; 
+    }
+
+    section p { 
+      color: #ccc; 
+      margin-bottom: 20px; 
+    }
+
+    /* Cards */
+    .chars { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 20px; 
+      justify-content: center; 
+    }
+
+    .card {
+      background: #111; 
+      border: 1px solid #222; 
+      padding: 30px;
+      width: 320px; 
+      text-align: center; 
+      border-radius: 8px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover { 
+      transform: scale(1.05); 
+      border-color: rgb(0,60,26); 
+    }
+
+    .card h4 { 
+      color: rgb(0,60,26); 
+      margin: 10px 0; 
+    }
+
+    .card span { 
+      display: block; 
+      color: #888; 
+      margin-bottom: 10px; 
+    }
+
+    /* Gameplay */
+    iframe {
+      width: 90%; 
+      max-width: 800px; 
+      height: 400px;
+      border: none; 
+      border-radius: 8px; 
+      margin: 20px auto; 
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; 
+      padding: 20px; 
+      background: #111;
+      border-top: 1px solid #222; 
+      color: #888;
+    }
+
+    /* História em flex */
+    .flex-section { 
+      display: flex; 
+      align-items: center; 
+      gap: 40px; 
+      flex-wrap: wrap; 
+      margin-bottom: 50px; 
+    }
+
+    .flex-section div { 
+      flex: 1; 
+      min-width: 300px; 
+    }
+
+    .flex-left { 
+      text-align: left; 
+    }
+
+    /* Carrossel */
+    #galeria {
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      width: 100%; 
+      margin: 50px auto;
+    }
+
+    .carousel {
+      position: relative; 
+      width: 90%; 
+      max-width: 800px; 
+      margin: 0 auto;
+      overflow: hidden; 
+      border-radius: 8px; 
+      border: 1px solid #222; 
+      background: #111;
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+    }
+
+    .carousel-images { 
+      display: flex; 
+      transition: transform 0.5s ease-in-out; 
+      width: 100%; 
+    }
+
+    .carousel-images img { 
+      width: 100%; 
+      flex-shrink: 0; 
+      border-radius: 8px; 
+    }
+
+    .carousel button {
+      position: absolute; 
+      top: 50%; 
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.6); 
+      border: none; 
+      color: rgb(0,60,26);
+      font-size: 2rem; 
+      padding: 10px; 
+      cursor: pointer; 
+      z-index: 10;
+      transition: background 0.3s;
+    }
+
+    .carousel button:hover { 
+      background: rgba(0,60,26,0.8); 
+      color: #fff; 
+    }
+
+    .prev { 
+      left: 10px; 
+    }
+
+    .next { 
+      right: 10px; 
+    }
+
+    /* Responsivo */
+    @media(max-width:768px) {
+
+      .chars { 
+        flex-direction: column; 
+        align-items: center; 
+      }
+
+      .introduction h2 { 
+        font-size: 2.2rem; 
+      }
+
+      .flex-section { 
+        flex-direction: column; 
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-area">
+      <img src="imagens/logo 1.png" alt="Logo">
+      <h1>Arquétipo Amaldiçoado</h1>
+    </div>
+    <nav>
+      <a href="#historia">História</a>
+      <a href="#gameplay">Gameplay</a>
+      <a href="#Baixar">Baixar</a>
+    </nav>
+  </header>
+
+  <!-- Introdução -->
+  <section class="introduction">
+    <div class="introduction-content">
+      <h2>Arquétipo Amaldiçoado</h2>
+      <p>Entre em uma casa marcada pelo passado e enfrente o terror que assombra suas paredes.</p>
+      <a href="#Baixar" class="btn">Entrar no Pesadelo</a>
+    </div>
+  </section>
+  <main>
+
+    <!-- História -->
+    <section id="historia" class="flex-section">
+      <div class="flex-left">
+        <h2>História</h2>
+        <p>
+          Em 1970, durante uma epidemia de rubéola no Brasil, uma família perde um bebê ainda no útero.
+          Tomado por raiva e dor, o espírito da criança se transforma em uma entidade maligna, que mata a mãe e passa a assombrar a casa, enquanto o pai é injustamente acusado e preso.
+          Décadas depois, uma jovem se muda para a antiga residência, sem saber de seu passado sombrio.
+          Ao perceber eventos sobrenaturais, ela precisa enfrentar a presença maligna que habita todos os cômodos, explorando a casa, resolvendo enigmas e desvendando os segredos que cercam a assombração para tentar sobreviver.
+        </p>
+      </div>
+      <div><img src="imagens/jornal.jpg" alt="História do jogo"></div>
+    </section>
+
+    <!-- Cards -->
+    <div class="chars">
+      <div class="card">
+        <img src="imagens/entidade.jpg" alt="A Entidade">
+        <h4>A Entidade</h4>
+        <span>“Criança-Monstro”</span>
+      </div>
+    </div>
+
+    <!-- Carrossel -->
+    <section id="galeria">
+      <div class="carousel">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-images">
+          <img src="imagens/biblioteca.JPG" alt="biblioteca">
+          <img src="imagens/cozinha.JPG" alt="cozinha">
+          <img src="imagens/dica.JPG" alt="dica">
+          <img src="imagens/quadros.JPG" alt="quadros">
+          <img src="imagens/quarto do bebe.JPG" alt="quarto do bebê">
+          <img src="imagens/sala.JPG" alt="sala">
+          <img src="imagens/teste de gravidez.JPG" alt="teste de gravidez">
+          <!-- Duplicadas para o loop -->
+          <img src="imagens/biblioteca.JPG" alt="biblioteca">
+          <img src="imagens/cozinha.JPG" alt="cozinha">
+          <img src="imagens/dica.JPG" alt="dica">
+          <img src="imagens/quadros.JPG" alt="quadros">
+          <img src="imagens/quarto do bebe.JPG" alt="quarto do bebê">
+          <img src="imagens/sala.JPG" alt="sala">
+          <img src="imagens/teste de gravidez.JPG" alt="teste de gravidez">
+        </div>
+        <button class="next">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- Script Carrossel -->
+<script>
+  const carousel = document.querySelector('.carousel-images');
+  const slides = document.querySelectorAll('.carousel-images img');
+  const prev = document.querySelector('.prev');
+  const next = document.querySelector('.next');
+  let index = 0;
+  const total = slides.length; // corrigido
+
+  function moveSlide(dir) {
+    index += dir;
+    carousel.style.transition = "transform 0.5s ease-in-out";
+    carousel.style.transform = `translateX(${-index * 100}%)`; // corrigido
+
+    if (index >= total) {
+      setTimeout(() => {
+        carousel.style.transition = "none";
+        index = 0;
+        carousel.style.transform = `translateX(0)`;
+      }, 500);
+    } else if (index < 0) {
+      setTimeout(() => {
+        carousel.style.transition = "none";
+        index = total - 1;
+        carousel.style.transform = `translateX(${-index * 100}%)`;
+      }, 500);
+    }
+  }
+
+  prev.addEventListener('click', () => moveSlide(-1));
+  next.addEventListener('click', () => moveSlide(1));
+</script>
+
+    <!-- Gameplay -->
+    <section id="gameplay">
+      <h2>Gameplay</h2>
+      <p>
+        “Arquétipo Amaldiçoado” é um jogo de terror psicológico que combina narrativa sombria e exploração em 3D.
+        Você controla uma jovem que se muda para uma antiga residência sem saber dos horrores que a aguardam.
+        Confira a gameplay do jogo:
+      </p>
+      <iframe src="Game Play.mp4" allowfullscreen></iframe>
+    </section>
+  </main>
+
+  <!-- Baixar -->
+  <section id="Baixar">
+    <h2>Baixar</h2>
+    <p>Disponível para PC (Windows, macOS e Linux).</p>
+    <a href="My project (4).exe"btn>Baixar</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Arquétipo Amaldiçoado — Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
